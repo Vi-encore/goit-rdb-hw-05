@@ -54,3 +54,27 @@ FROM
   TempFilteredOrders
 GROUP BY 
   order_id;
+
+## task 5
+DROP FUNCTION IF EXISTS divide_floats;
+DELIMITER //
+
+CREATE FUNCTION divide_floats(input_num_1 FLOAT, input_num_2 FLOAT)
+RETURNS FLOAT
+DETERMINISTIC
+NO SQL
+BEGIN
+DECLARE result FLOAT;
+SET result = input_num_1 / input_num_2;
+RETURN result ;
+ END // DELIMITER ;
+ 
+SELECT 
+    id,
+    order_id,
+    quantity,
+    DIVIDE_FLOATS(quantity, 2) AS divided_quntity
+FROM
+    order_details;
+ 
+ 
